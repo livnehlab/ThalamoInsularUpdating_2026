@@ -2,6 +2,10 @@
 
 Analysis code for the paper *Thalamo-insular updating of physiological needs*.
 
+## Author
+
+Yael Prilutski (https://github.com/yael-prilutski), Livneh lab, Weizmann Institute of Science.
+
 ## Structure
 
 | folder | contents |
