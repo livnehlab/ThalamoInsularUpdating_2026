@@ -1,0 +1,54 @@
+Aligning the cells across the days of a week
+============================================
+
+The cells of one day mean nothing on their own: the same cell has to be found
+on every day of the week before its activity can be compared across them.
+That matching is done by CellReg, which runs outside python, so this part of
+the pipeline stops several times to wait for something done by hand.
+
+Read this next to align_cells.py, which holds the three stages below in the
+STAGE constant at the top of the file. Set it and run, one stage at a time.
+
+The step after the alignment - normalizing - is in the top level
+analysis_order.txt.
+
+
+1. PER DAY
+----------
+Check the inputs of the day are fine before spending anything on it.
+
+   run behavior/process_sync_inputs.py      the inputs dictionary per run
+   run behavior/process_pellet_position.py  the pellet position per run
+   run suite2p on every run of the day
+
+
+2. PER WEEK
+-----------
+Once every day of the week is done:
+
+   run suite2p again over all of the days at once
+
+   This one serves as the reference the days are matched against.
+
+
+3. SELECTING THE CELLS
+----------------------
+Three stages of align_cells.py, with two manual steps in between.
+
+   STAGE = 1   writes the matlab files CellReg needs
+
+       *** run CellReg on them. Pixel size 1.77. ***
+
+   STAGE = 2   writes the dictionary of cells that appear on every day,
+               and a new iscell for the reference day
+
+       *** replace the reference day's iscell.npy with the new one, and
+           select the correct cells from the reference day ***
+
+   STAGE = 3   writes iscell_relevant_cells.npy for every day, by the
+               reference day classification, and F_reindex.npy and
+               Fneu_reindex.npy reordered to match
+
+   ******** check iscell_relevant_cells.npy is correct before going on ********
+
+   Everything downstream is indexed against this order.

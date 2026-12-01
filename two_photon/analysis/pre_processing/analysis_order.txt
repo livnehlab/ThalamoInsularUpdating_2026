@@ -1,0 +1,44 @@
+Order of the preprocessing
+==========================
+
+Two tracks run independently, day by day, and are joined at the end.
+Each folder holds its own README with what its scripts do.
+
+
+BEHAVIOR  (behavior/)
+---------------------
+Needs nothing but the recording of that day. Every step adds to the same
+inputs dictionary per run, so they run in order.
+
+1. process_sync_inputs.py       cues, licks and beam breaks, cut into trials
+2. process_pellet_position.py   pellet position from the DLC tracking
+3. classify_trials.py           a trial type per trial, plus the figures
+
+
+CELLS  (cells/)
+---------------
+Needs the whole week before it can start: the cells are matched against a
+reference built from every day at once. The alignment has manual steps in
+the middle of it - see cells/cells_alligment.txt.
+
+4. align_cells.py               three stages, suite2p and CellReg in between
+5. normalized_cells.py          sliding window dF/F, reads the movement-artifact-
+                                cleaned activity (clean_data.npy)
+
+
+BOTH
+----
+6. combine_day_data.py          joins the two tracks into combined_data.npy
+
+
+SEPARATE BRANCH
+---------------
+facemap/ adds face motion beside the same runs. It is not needed for the steps
+above, and can run at any point once the videos exist. It has its own README.
+
+
+Check before moving on
+----------------------
+After 3   the figures in the day's figures folder, one per trial type
+After 4   that the new iscell_relevant_cells.npy holds the cells you expect
+After 5   a few normalized runs, for cells flagged as out of range
